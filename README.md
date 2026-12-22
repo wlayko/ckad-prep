@@ -33,22 +33,18 @@ Or `cd` into a set and use its own runner: `cd ckad-2025 && ./ckad.sh list`. Exe
 Open a **Kubernetes playground** in KodeKloud (any recent version, ideally ≥ 1.29) and use the terminal on
 the `controlplane` node. You are `root` there and `kubectl` is already configured.
 
-**Option A – one GitHub repository for both sets.** To publish a public copy, run this once on your laptop from the top-level `ckad/` folder after committing:
+**Option A – clone the public repository.** Both sets live in [github.com/wlayko/ckad-prep](https://github.com/wlayko/ckad-prep). On each fresh playground run:
 
 ```bash
-gh repo create ckad-prep --public --source=. --remote=origin --push
-```
-
-On each fresh playground, replace `YOUR-GITHUB-USERNAME` with the owner of that repository:
-
-```bash
-git clone --depth 1 https://github.com/YOUR-GITHUB-USERNAME/ckad-prep.git ~/ckad-prep
+git clone --depth 1 https://github.com/wlayko/ckad-prep.git ~/ckad-prep
 cd ~/ckad-prep
 ./ckad.sh ckad-topics preflight
 ./ckad.sh ckad-2025 list
 ```
 
-When you edit either set, commit and push from the same checkout. Run `git pull --ff-only` in the playground checkout to pick up your changes.
+The repository is public, so the clone needs no login or token.
+
+When you edit either set, commit and push from your laptop. Run `git pull --ff-only` in `~/ckad-prep` on the playground to pick up your changes.
 
 **Option B – single file, no git.** On your laptop run `bash tools/make-bundle.sh`. It creates
 `dist/ckad-prep-install.sh`, which contains both sets. Upload that file somewhere you can `curl`
